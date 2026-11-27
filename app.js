@@ -153,6 +153,33 @@
     });
   }
 
+  /* ───────── 금액 표기 ───────── */
+  function wonText(p) {
+    if (p >= 10000) {
+      let man = Math.floor(p / 10000);
+      let cheon = Math.round((p % 10000) / 1000);
+      if (cheon === 10) { man += 1; cheon = 0; }
+      let t = '';
+      if (man) t += man + '만';
+      if (cheon) t += ' ' + cheon + '천';
+      return '약 ' + t + ' 원';
+    }
+    return '약 ' + String(p).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+  function priceLabel(item) {
+    if (typeof item.price !== 'number') return '';
+    const base = wonText(item.price);
+    return item.priceNote ? base + ' · ' + item.priceNote : base;
+  }
+  function roomSum(list) {
+    return list.reduce((s, it) => s + (typeof it.price === 'number' ? it.price : 0), 0);
+  }
+  function sumText(total) {
+    if (!total) return '';
+    if (total >= 10000) return '약 ' + Math.round(total / 10000) + '만 원';
+    return '약 ' + total + '원';
+  }
+
   /* ───────── 렌더: 품목 한 줄 ───────── */
   const METHOD_LABEL = { new: '새상품', carrot: '당근', rent: '대여(보건소)' };
   const METHOD_CLASS = { new: 'tag--new', carrot: 'tag--carrot', rent: 'tag--rent' };
@@ -175,7 +202,7 @@
         </label>
         <div class="item__body">
           <div class="item__top">
-            <p class="item__name">${esc(item.name)}</p>
+            <p class="item__name">${esc(item.name)}${priceLabel(item) ? ` <span class="item__price">(${priceLabel(item)})</span>` : ''}</p>
             <span class="item__flag" aria-hidden="true">✓</span>
           </div>
           <div class="item__tags">
@@ -207,6 +234,7 @@
     if (!shown.length) return '';
     const done = list.filter(isDone).length;
     const allDone = done === list.length && list.length > 0;
+    const sum = sumText(roomSum(list));
     return `
       <section class="room" data-room="${room.id}" aria-labelledby="room-${room.id}">
         <header class="room__head">
@@ -215,6 +243,7 @@
             <h2 id="room-${room.id}">${esc(room.name)} <span class="room__sub">${esc(room.sub)}</span></h2>
             <p class="room__desc">${esc(room.desc)}</p>
           </div>
+          ${sum ? `<span class="room__sum">${sum}</span>` : ''}
           <span class="room__count${allDone ? ' is-complete' : ''}">${done}/${list.length}</span>
         </header>
         <ul class="items">${shown.map(itemHTML).join('')}</ul>
@@ -292,6 +321,8 @@
     const scrollY = window.scrollY;
     let html = '';
     if (state.room === 'all') {
+      const all = allItems();
+      html += `<p class="allsum"><span>전체 ${all.length}개 · 대략 합계</span><b>${sumText(roomSum(all))}</b><em>새상품·당근·대여 현실 시세 기준</em></p>`;
       ROOMS.forEach((r) => { html += roomSectionHTML(r, itemsOfRoom(r.id)); });
       html += setupHTML();
       html += fbSummaryHTML();

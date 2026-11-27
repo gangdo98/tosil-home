@@ -234,6 +234,25 @@ input,textarea,select{font:inherit;color:inherit}
   background:var(--mint-100);color:var(--mint-deep);
 }
 .room__count.is-complete{background:var(--mint);color:#FFFDF8}
+.room__sum{
+  flex:0 0 auto;align-self:flex-start;
+  padding:3px 0 0;
+  font-size:10.5px;font-weight:600;color:var(--muted);
+  letter-spacing:-.02em;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+/* 전체보기 맨 위 합계 */
+.allsum{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;
+  margin:0 0 4px;padding:10px 12px;
+  background:rgba(255,253,248,.8);
+  border:1px dashed var(--line);
+  border-radius:14px;
+  font-size:11.5px;color:var(--muted);letter-spacing:-.02em;
+}
+.allsum b{font-size:13px;color:var(--ink);font-weight:700}
+.allsum em{font-style:normal;font-size:10px;color:#A79C8B}
 
 .items{display:flex;flex-direction:column;gap:7px;min-width:0}
 
@@ -284,6 +303,12 @@ input,textarea,select{font:inherit;color:inherit}
   font-size:14px;font-weight:600;line-height:1.45;letter-spacing:-.02em;
   word-break:keep-all;overflow-wrap:anywhere;
 }
+.item__price{
+  font-size:11.5px;font-weight:500;color:#A79C8B;
+  letter-spacing:-.01em;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.item.is-done .item__price{opacity:.6}
 .item__flag{
   flex:0 0 auto;display:none;
   font-size:10px;font-weight:700;color:var(--mint-deep);
