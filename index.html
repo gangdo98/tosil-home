@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EC">
+<meta name="robots" content="noindex, nofollow">
+<title>토실이네 집 · 출생 후 공간별 육아용품</title>
+<meta name="description" content="2027-04-12 토실이 출생 후 집에서 쓸 육아용품을 공간별로 정리한 부부 체크리스트. 후쿠오카 쇼핑 체크와 실시간 연동.">
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23DFF2E9'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261127a">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ───────── 머리 ───────── -->
+  <header class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <a class="hero__back" href="https://gangdo98.github.io/">← 토실이네</a>
+    <p class="hero__kicker">TOSIL HOME · 우리 집</p>
+    <h1 class="hero__title">토실이네 집</h1>
+    <p class="hero__sub">출생 후 집에서 쓸 육아용품을 공간별로.<br>체크하면 도완·명주 두 폰에 바로 남아요.</p>
+
+    <div class="hero__stats">
+      <div class="stat">
+        <span class="stat__label">출산 예정</span>
+        <span class="stat__value" id="dday">D-136</span>
+        <span class="stat__meta" id="gest">20주 4일</span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">준비 완료</span>
+        <span class="stat__value"><span id="doneNum">0</span><span class="stat__of">/ <span id="totalNum">0</span></span></span>
+        <span class="stat__meta" id="pctText">0%</span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">후쿠오카</span>
+        <span class="stat__value"><span id="fbDone">0</span><span class="stat__of">/ <span id="fbTotal">0</span></span></span>
+        <span class="stat__meta">사 온 것</span>
+      </div>
+    </div>
+
+    <div class="progress" role="progressbar" aria-labelledby="pctText" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+      <span class="progress__fill" id="barFill"></span>
+    </div>
+
+    <button class="synchip" id="syncChip" type="button" data-state="off" title="부부 실시간 동기화 상태">
+      <span class="synchip__dot" aria-hidden="true"></span>
+      <span class="synchip__text">연결 중…</span>
+    </button>
+  </header>
+
+  <!-- ───────── 공간 탭 + 필터 ───────── -->
+  <div class="controls" id="controls">
+    <nav class="tabs" id="tabs" aria-label="공간 선택"></nav>
+    <div class="filters" id="filters" role="group" aria-label="필요 시기 필터">
+      <button class="chip is-active" type="button" data-when="all">전체</button>
+      <button class="chip" type="button" data-when="before">출생 전 필수</button>
+      <button class="chip" type="button" data-when="after">50일·100일 이후</button>
+      <button class="chip chip--fb" type="button" data-when="fb">🇯🇵 후쿠오카</button>
+    </div>
+  </div>
+
+  <!-- ───────── 목록 ───────── -->
+  <main class="board" id="board" aria-live="polite"></main>
+
+  <footer class="foot">
+    <p class="foot__note">체크·메모·직접 추가한 품목은 부부 폰에 실시간으로 함께 저장돼요. 후쿠오카 품목은 여행 사이트에서 체크하면 자동으로 채워집니다.</p>
+    <p class="foot__links">
+      <a href="https://gangdo98.github.io/fukuoka-trip/#shopping">후쿠오카 쇼핑 목록</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://gangdo98.github.io/tosil-story/">토실이 준비 노트</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://gangdo98.github.io/">토실이네</a>
+    </p>
+  </footer>
+</div>
+
+<!-- ───────── 품목 추가 버튼 ───────── -->
+<button class="addbtn" id="addOpen" type="button" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  품목 추가
+</button>
+
+<!-- ───────── 품목 추가 시트 ───────── -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__scrim" data-close></div>
+  <form class="sheet__panel" id="addForm" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet__grip" aria-hidden="true"></div>
+    <h2 class="sheet__title" id="sheetTitle">품목 추가</h2>
+    <label class="field">
+      <span class="field__label">품목 이름</span>
+      <input class="field__input" id="fName" name="name" type="text" maxlength="60" placeholder="예: 아기 손수건 10장" required autocomplete="off">
+    </label>
+    <div class="field-row">
+      <label class="field">
+        <span class="field__label">공간</span>
+        <select class="field__input" id="fRoom" name="room"></select>
+      </label>
+      <label class="field">
+        <span class="field__label">필요 시기</span>
+        <select class="field__input" id="fWhen" name="when">
+          <option value="before">출생 전 필수</option>
+          <option value="after">50일·100일 이후</option>
+        </select>
+      </label>
+    </div>
+    <div class="field">
+      <span class="field__label">준비 방식</span>
+      <div class="seg" id="fMethod" role="radiogroup" aria-label="준비 방식">
+        <label class="seg__opt"><input type="radio" name="method" value="new" checked><span>새상품</span></label>
+        <label class="seg__opt"><input type="radio" name="method" value="carrot"><span>당근</span></label>
+        <label class="seg__opt"><input type="radio" name="method" value="rent"><span>대여(보건소)</span></label>
+      </div>
+    </div>
+    <label class="field">
+      <span class="field__label">메모 (선택)</span>
+      <textarea class="field__input field__input--area" id="fMemo" name="memo" rows="2" maxlength="200" placeholder="어디서 사는지, 예산 같은 것"></textarea>
+    </label>
+    <div class="sheet__actions">
+      <button class="btn btn--ghost" type="button" data-close>취소</button>
+      <button class="btn btn--solid" type="submit">추가하기</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="data.js?v=20261127a"></script>
+<script src="app.js?v=20261127a"></script>
+</body>
+</html>
