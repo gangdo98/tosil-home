@@ -1,4 +1,4 @@
-/* 토실이네 집 — 공간별 육아용품 데이터
+/* 토실이 방 — 공간별 육아용품 데이터
    각 품목: id / name / room / when(before|after) / methods(new|carrot|rent) / tip / fb(후쿠오카 쇼핑 체크 id) */
 window.TOSIL_HOME = (function () {
   const ROOMS = [

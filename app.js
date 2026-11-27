@@ -1,4 +1,4 @@
-/* 토실이네 집 — 공간별 육아용품 체크리스트
+/* 토실이 방 — 공간별 육아용품 체크리스트
    체크·메모·직접 추가한 품목: Firebase `tosil_story/home` (도완 폰 ↔ 명주 폰)
    후쿠오카 쇼핑: `tosil_story/trip/fukuoka/shopping` 읽기 전용 구독 */
 (function () {
