@@ -708,6 +708,16 @@
     });
   }
 
+  /* ───────── 하단 ↑ 버튼 ───────── */
+  function bindToTop() {
+    const btn = document.getElementById('toTop');
+    if (!btn) return;
+    const sync = () => btn.classList.toggle('is-on', window.scrollY > 260);
+    window.addEventListener('scroll', sync, { passive: true });
+    sync();
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
   /* ───────── 시작 ───────── */
   function boot() {
     restore();
@@ -716,6 +726,7 @@
     renderFilters();
     renderBoard();
     wire();
+    bindToTop();
     initSync();
     if (state.checks && Object.keys(state.checks).length) {
       setTimeout(() => { patchAllRows(); paintCounts(); }, 0);
