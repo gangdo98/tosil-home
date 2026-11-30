@@ -5,13 +5,13 @@
   'use strict';
 
   const FB_CONFIG = {
-    apiKey: 'AIzaSyCgZ6AYYIxzbEe135USUhTX_pB684zita8',
-    authDomain: 'tosil-story.firebaseapp.com',
-    databaseURL: 'https://tosil-story-default-rtdb.firebaseio.com',
-    projectId: 'tosil-story',
-    storageBucket: 'tosil-story.firebasestorage.app',
-    messagingSenderId: '407302916302',
-    appId: '1:407302916302:web:f62c3acaea531fae18689f'
+    apiKey: 'AIzaSyCvKMCwlJ-C0hgNQU_9mdWckhWciYa49js',
+    authDomain: 'tosil-family.firebaseapp.com',
+    databaseURL: 'https://tosil-family-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'tosil-family',
+    storageBucket: 'tosil-family.firebasestorage.app',
+    messagingSenderId: '1017568368990',
+    appId: '1:1017568368990:web:f6a30f86556847b01957cf'
   };
   const HOME_PATH = 'tosil_story/home';
   const TRIP_PATH = 'tosil_story/trip/fukuoka/shopping';
