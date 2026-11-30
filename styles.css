@@ -79,6 +79,17 @@ input,textarea,select{font:inherit;color:inherit}
 }
 .homebtn:hover{background:#fff}
 .homebtn svg{flex:0 0 auto}
+/* 히어로 우상단 미니 마스코트 (토실이) */
+.hero__mascot{
+  position:absolute;top:calc(env(safe-area-inset-top) + 50px);right:12px;
+  width:clamp(62px,16.5vw,80px);height:auto;z-index:4;
+  pointer-events:none;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 10px 16px rgba(120,63,4,.18));
+  animation:mascotFloat 5.2s ease-in-out infinite;
+}
+@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hero__mascot{animation:none}}
+@media (min-width:560px){.hero__mascot{top:calc(env(safe-area-inset-top) + 46px);width:92px;right:18px}}
 .hero__kicker{
   position:relative;
   margin-top:14px;
