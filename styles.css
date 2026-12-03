@@ -437,7 +437,7 @@ input,textarea,select{font:inherit;color:inherit}
 .empty p{font-size:12px;line-height:1.6;word-break:keep-all}
 
 /* ───────── 발 ───────── */
-.foot{padding:18px 16px calc(78px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);margin-top:14px}
+.foot{padding:18px 16px calc(126px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);margin-top:14px}
 .foot__note{font-size:10.5px;line-height:1.7;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
 .foot__links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11px;font-weight:600;color:var(--amber-deep)}
 .foot__links a{padding:3px 0}
@@ -533,6 +533,20 @@ body.is-sheet{overflow:hidden}
 .fab--top{left:16px;opacity:0;visibility:hidden;transform:translateY(8px)}
 .fab--top.is-on{opacity:1;visibility:visible;transform:none}
 .fab--home{right:16px}
+
+/* ── 방배치 보기 (🏠 홈 버튼 바로 위) ── */
+.fab--room{
+  right:16px;
+  bottom:calc(env(safe-area-inset-bottom) + 18px + 42px + 10px);
+  width:auto;height:38px;padding:0 13px 0 10px;border-radius:999px;gap:5px;
+  background:linear-gradient(150deg,var(--amber-50),var(--amber-100));
+  border-color:var(--amber-200);color:var(--amber-deep);
+  letter-spacing:-.01em;
+  box-shadow:0 8px 20px -12px rgba(180,83,9,.75),0 2px 6px rgba(180,83,9,.16);
+}
+.fab--room .fab__icon{font-size:14px;line-height:1;display:block}
+.fab--room .fab__label{font-size:11px;font-weight:700;line-height:1;white-space:nowrap}
+.fab--room:active{transform:scale(.95)}
 .fab:active{transform:scale(.94)}
 
 /* ───────── 작은 폰 보정 ───────── */
