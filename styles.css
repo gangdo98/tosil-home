@@ -538,14 +538,14 @@ body.is-sheet{overflow:hidden}
 .fab--room{
   right:16px;
   bottom:calc(env(safe-area-inset-bottom) + 18px + 42px + 10px);
-  width:auto;height:38px;padding:0 13px 0 10px;border-radius:999px;gap:5px;
-  background:linear-gradient(150deg,var(--amber-50),var(--amber-100));
-  border-color:var(--amber-200);color:var(--amber-deep);
+  width:auto;height:38px;padding:0 14px 0 11px;border-radius:999px;gap:6px;
+  background:linear-gradient(150deg,#8A3E0B,#6B2E08);
+  border:1px solid #5C2707;color:#FFFDF8;
   letter-spacing:-.01em;
-  box-shadow:0 8px 20px -12px rgba(180,83,9,.75),0 2px 6px rgba(180,83,9,.16);
+  box-shadow:0 10px 22px -12px rgba(92,39,7,.85),0 2px 6px rgba(92,39,7,.28);
 }
-.fab--room .fab__icon{font-size:14px;line-height:1;display:block}
-.fab--room .fab__label{font-size:11px;font-weight:700;line-height:1;white-space:nowrap}
+.fab--room .fab__icon{font-size:13px;line-height:1;display:block;filter:saturate(.9)}
+.fab--room .fab__label{font-size:12px;font-weight:800;line-height:1;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.18)}
 .fab--room:active{transform:scale(.95)}
 .fab:active{transform:scale(.94)}
 
